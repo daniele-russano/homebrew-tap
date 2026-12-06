@@ -1,8 +1,8 @@
 class Transcription < Formula
   desc "Trascrizione di audio in italiano con whisper.cpp (large-v3-turbo, Metal)"
   homepage "https://github.com/daniele-russano/homebrew-tap"
-  url "https://github.com/daniele-russano/homebrew-tap/releases/download/transcription-v0.1.7/transcription-0.1.7.tar.gz"
-  sha256 "e48fcbe1b8452978496c72337aba80a920fa98bca8248cd5cb7ccf1dad04cf06"
+  url "https://github.com/daniele-russano/homebrew-tap/releases/download/transcription-v0.1.8/transcription-0.1.8.tar.gz"
+  sha256 "669d290b5147e4fd3997d499ed3af939deb733699c0bc0a6054a80341e411a1f"
 
   depends_on arch: :arm64
   depends_on macos: :sonoma
