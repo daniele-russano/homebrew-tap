@@ -1,15 +1,15 @@
 class Ccsm < Formula
   desc "Claude Code Session Manager: elenca, cerca e cestina le sessioni locali"
   homepage "https://github.com/daniele-russano/homebrew-tap"
-  version "0.1.22"
+  version "0.1.24"
 
   on_arm do
-    url "https://github.com/daniele-russano/homebrew-tap/releases/download/v0.1.22/ccsm-darwin-arm64.tar.gz"
-    sha256 "a3c3a04d09d4163ceb0ef518d166c6d9262950af2e24c8c06f2900758418b305"
+    url "https://github.com/daniele-russano/homebrew-tap/releases/download/v0.1.24/ccsm-darwin-arm64.tar.gz"
+    sha256 "40627b6afd88a401ac2ac570082baf43889b6558dcc8a127a83d1af68d5d08d3"
   end
   on_intel do
-    url "https://github.com/daniele-russano/homebrew-tap/releases/download/v0.1.22/ccsm-darwin-x64.tar.gz"
-    sha256 "c74a710de6ff1880cb47e8c166e06526bde2f2972166ebc561ad60ad33e9f368"
+    url "https://github.com/daniele-russano/homebrew-tap/releases/download/v0.1.24/ccsm-darwin-x64.tar.gz"
+    sha256 "99a54c0c4bed713a4679f6ccca0a3a22104f802e282990c5a8dea88297626443"
   end
 
   depends_on :macos
