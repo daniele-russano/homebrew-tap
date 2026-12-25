@@ -2,15 +2,31 @@
 
 ```bash
 brew install daniele-russano/tap/ccsm
+brew install daniele-russano/tap/pism
 brew install daniele-russano/tap/transcription
 ```
 
 Se non hai Homebrew, installalo seguendo le istruzioni su [brew.sh](https://brew.sh).
 
-## ccsm
+## ccsm e pism
 
-La formula `Formula/ccsm.rb` e i binari nelle release sono generati
-automaticamente a ogni push su `main` del repo (privato) di ccsm.
+Le chat locali dei coding agent in una TUI: si cercano, si leggono, si continuano, si
+spostano fra progetti e si cestinano in modo recuperabile. `ccsm` è per Claude Code,
+`pism` per [pi](https://github.com/earendil-works/pi).
+
+Per sapere quali chat sono aperte, pism usa un'estensione di pi. Si collega una volta
+sola, e nei pi già aperti serve un `/reload`:
+
+```bash
+mkdir -p ~/.pi/agent/extensions
+ln -sf "$(brew --prefix)/share/pism/pism-process-title.ts" ~/.pi/agent/extensions/
+```
+
+Per Linux ci sono gli archivi `ccsm-linux-…` e `pism-linux-…` nelle
+[release](https://github.com/daniele-russano/homebrew-tap/releases).
+
+Le formule e i binari sono generati automaticamente a ogni push su `main` del repo
+(privato) di ccsm e pism.
 
 ## transcription
 
