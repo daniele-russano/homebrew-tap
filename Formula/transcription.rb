@@ -1,18 +1,16 @@
 class Transcription < Formula
-  desc "Trascrizione di audio in italiano con whisper.cpp (large-v3-turbo, Metal)"
+  desc "Trascrizione di audio in italiano con Cohere Transcribe 2.0 (Metal)"
   homepage "https://github.com/daniele-russano/homebrew-tap"
-  url "https://github.com/daniele-russano/homebrew-tap/releases/download/transcription-v0.1.8/transcription-0.1.8.tar.gz"
-  sha256 "669d290b5147e4fd3997d499ed3af939deb733699c0bc0a6054a80341e411a1f"
+  url "https://github.com/daniele-russano/homebrew-tap/releases/download/transcription-v0.1.9/transcription-0.1.9.tar.gz"
+  sha256 "1c61b58db719e1a5ee118fb8ee54982c257d8dac50c5b6f8ecd5bb0d90ca9f76"
 
   depends_on arch: :arm64
   depends_on macos: :sonoma
   depends_on "python@3.14"
 
-  # whisper-cli non viene dalla formula whisper.cpp di Homebrew, che esiste in
-  # una sola versione e cambierebbe sotto i piedi a ogni brew upgrade: è nel
-  # tarball, compilato dal workflow di release con scripts/build-whisper-cli.sh
-  # dallo stesso tag del checkout (WHISPER_CPP_VERSION). Statico, dipende solo
-  # da librerie di sistema.
+  # transcribe-cli è nel tarball, compilato dal workflow di release con
+  # scripts/build-transcribe-cli.sh dallo stesso tag del checkout
+  # (TRANSCRIBE_CPP_VERSION). Statico, dipende solo da librerie di sistema.
 
   # Vedi install: gli ID @rpath/... delle dylib di PyAV vanno lasciati così.
   preserve_rpath
@@ -23,8 +21,8 @@ class Transcription < Formula
   # Homebrew, di cui non garantisce il supporto per ogni versione. URL e hash
   # vengono da uv.lock: è la stessa versione usata nel checkout.
   resource "av" do
-    url "https://files.pythonhosted.org/packages/3f/c9/37a619297492256b77d5ed906e7d8166c10a26ed251dccf1ae03ab19bff6/av-18.1.0-cp311-abi3-macosx_14_0_arm64.whl"
-    sha256 "b30a4e8d934558e19602b68998a4d9ac9f250fa0dacef216f7e8e40153b13316"
+    url "https://files.pythonhosted.org/packages/8a/05/533b7f47d564d2936784bcf7baf693213ec6be8820a43c4a37060bd92639/av-18.1.1-cp311-abi3-macosx_14_0_arm64.whl"
+    sha256 "bf001d2390ac0f7d58b252109e130b2042da0bdcd887c0e41425b96dd9859f32"
   end
 
   def install
@@ -47,20 +45,20 @@ class Transcription < Formula
       system "codesign", "--force", "--sign", "-", dylib
     end
 
-    libexec.install "transcription.py", "audio_utils.py", "whisper-cli"
-    (pkgshare/"licenses").install "whisper.cpp-LICENSE"
+    libexec.install "transcription.py", "audio_utils.py", "transcribe-cli"
+    (pkgshare/"licenses").install Dir["transcribe.cpp-*"]
 
     (bin/"transcription").write <<~SH
       #!/bin/bash
       export TRANSCRIPTION_INSTALLED=1
-      export WHISPER_CPP_BIN="#{libexec}/whisper-cli"
+      export TRANSCRIBE_CPP_BIN="#{libexec}/transcribe-cli"
       exec "#{libexec}/bin/python" "#{libexec}/transcription.py" "$@"
     SH
   end
 
   def caveats
     <<~EOS
-      Al primo avvio vengono scaricati i modelli (~835 MB) in:
+      Al primo avvio viene scaricato il modello (~2,4 GB) in:
         ~/Library/Application Support/transcription/models
 
       Uso:
@@ -72,6 +70,6 @@ class Transcription < Formula
   test do
     assert_match "file audio da trascrivere", shell_output("#{bin}/transcription --help")
     system libexec/"bin/python", "-c", "import av"
-    assert_match "--vad-model", shell_output("#{libexec}/whisper-cli --help 2>&1")
+    assert_match "--timestamps", shell_output("#{libexec}/transcribe-cli --help 2>&1")
   end
 end
