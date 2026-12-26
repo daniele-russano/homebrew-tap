@@ -1,8 +1,8 @@
 class Transcription < Formula
   desc "Trascrizione di audio in italiano con Cohere Transcribe 2.0 (Metal)"
   homepage "https://github.com/daniele-russano/homebrew-tap"
-  url "https://github.com/daniele-russano/homebrew-tap/releases/download/transcription-v0.1.9/transcription-0.1.9.tar.gz"
-  sha256 "1c61b58db719e1a5ee118fb8ee54982c257d8dac50c5b6f8ecd5bb0d90ca9f76"
+  url "https://github.com/daniele-russano/homebrew-tap/releases/download/transcription-v0.1.10/transcription-0.1.10.tar.gz"
+  sha256 "c7218aa269bd05f42974b01801397f01d446034a22d86b13890a0aaa925a2c9c"
 
   depends_on arch: :arm64
   depends_on macos: :sonoma
