@@ -1,15 +1,15 @@
 class Pism < Formula
   desc "Elenca, cerca, sposta e cestina le chat locali di pi"
   homepage "https://github.com/daniele-russano/homebrew-tap"
-  version "0.1.26"
+  version "0.1.27"
 
   on_arm do
-    url "https://github.com/daniele-russano/homebrew-tap/releases/download/v0.1.26/pism-darwin-arm64.tar.gz"
-    sha256 "ca5c88a90c0ffe7254248295f2a31dae3d4a0069dea0a9297a92cc395fa1c31c"
+    url "https://github.com/daniele-russano/homebrew-tap/releases/download/v0.1.27/pism-darwin-arm64.tar.gz"
+    sha256 "f83365d2feae99c7f37428e8c560ca5f7cf03526256c468225fed0696602aeb3"
   end
   on_intel do
-    url "https://github.com/daniele-russano/homebrew-tap/releases/download/v0.1.26/pism-darwin-x64.tar.gz"
-    sha256 "8fc168a21bf12dfa5173808341261fa4f1df0f89474079ec190e41ce8d9bb494"
+    url "https://github.com/daniele-russano/homebrew-tap/releases/download/v0.1.27/pism-darwin-x64.tar.gz"
+    sha256 "cb8326150ba49757f32b22eede655a64fc75a185ad6efbdfe53bf394122971b3"
   end
 
   depends_on :macos
