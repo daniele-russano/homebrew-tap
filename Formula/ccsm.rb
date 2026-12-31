@@ -1,15 +1,15 @@
 class Ccsm < Formula
   desc "Elenca, cerca, sposta e cestina le chat locali di Claude Code"
   homepage "https://github.com/daniele-russano/homebrew-tap"
-  version "0.1.31"
+  version "0.1.32"
 
   on_arm do
-    url "https://github.com/daniele-russano/homebrew-tap/releases/download/v0.1.31/ccsm-darwin-arm64.tar.gz"
-    sha256 "671557f1f8bb56200480cd042c45a4365f811021bda6984e969bedcac1f29e79"
+    url "https://github.com/daniele-russano/homebrew-tap/releases/download/v0.1.32/ccsm-darwin-arm64.tar.gz"
+    sha256 "51330a993870037e2e610523602e4d0f62ac0c4b52771dedc8451874e8492eeb"
   end
   on_intel do
-    url "https://github.com/daniele-russano/homebrew-tap/releases/download/v0.1.31/ccsm-darwin-x64.tar.gz"
-    sha256 "ab86363eb2e39bf5492c8be166b11fbc4ee075a9d28a9f7c2235aa6907eea97d"
+    url "https://github.com/daniele-russano/homebrew-tap/releases/download/v0.1.32/ccsm-darwin-x64.tar.gz"
+    sha256 "e061f03f8074f9b31f8f6a6368831b427201c569c56de4e176f5ae5807e2515d"
   end
 
   depends_on :macos
